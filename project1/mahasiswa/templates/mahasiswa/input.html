@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Mahasiswa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root{
+            --bg-1: #05060a;
+            --bg-2: #081029;
+            --card-bg: rgba(255,255,255,0.03);
+            --glass: rgba(255,255,255,0.04);
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff4cf2;
+            --neon-blue: #4cf0ff;
+            --neon-green: #7cff6b;
+            --muted: #9aa5b1;
+        }
+
+        html,body{height:100%;}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(0,240,255,0.06), transparent),
+                        radial-gradient(800px 400px at 90% 90%, rgba(255,76,242,0.05), transparent),
+                        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+            color: #e6eefc;
+            -webkit-font-smoothing:antialiased;
+            padding-bottom:40px;
+        }
+
+        .hero {
+            background: linear-gradient(90deg, rgba(0,240,255,0.06), rgba(255,76,242,0.06));
+            color: var(--neon-cyan);
+            padding: 1.8rem;
+            border-radius: 14px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 30px rgba(0,240,255,0.04) inset;
+            border: 1px solid rgba(255,255,255,0.03);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero h1 { color: #ffffff; text-shadow: 0 2px 24px rgba(0,240,255,0.08); }
+        .hero .muted { color: var(--muted); }
+
+        .card-custom {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.6), 0 0 28px rgba(76,240,255,0.03) inset;
+        }
+
+        label { color: #dceafb; font-weight:600; }
+        form p { margin-bottom: .6rem; }
+        input, select, textarea, .form-control {
+            width:100%;
+            padding: .6rem .75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+            color: #eaf6ff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 0 12px rgba(0,0,0,0.25) inset;
+            transition: box-shadow .12s, transform .08s, border-color .12s;
+        }
+        input::placeholder, textarea::placeholder { color: rgba(230,238,252,0.35); }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 6px 30px rgba(0,240,255,0.06), 0 0 18px rgba(0,240,255,0.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
+            border: none;
+            color: #05101a;
+            font-weight:700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 6px 30px rgba(255,76,242,0.08);
+        }
+        .btn-outline {
+            color: var(--neon-cyan);
+            border: 1px solid rgba(0,240,255,0.12);
+            background: transparent;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+        }
+
+        .table {
+            color: #dfefff;
+        }
+        .table thead th {
+            background: linear-gradient(90deg, rgba(0,240,255,0.06), rgba(255,76,242,0.06));
+            color: #ffffff;
+            border: none;
+            vertical-align: middle;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+        }
+        .table tbody tr {
+            transition: transform .12s, box-shadow .12s, background-color .12s;
+            background: rgb(6, 37, 105);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+        .table tbody td {
+            background: rgba(0,0,0,0.6);
+        }
+        .table tbody tr:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.7), 0 0 40px rgba(0,240,255,0.05);
+            background: linear-gradient(90deg, rgba(0,240,255,0.02), rgba(255,76,242,0.02));
+        }
+
+        .badge-email {
+            padding: .45rem .6rem;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(76,240,255,0.12), rgba(255,76,242,0.12));
+            color: #e6f9ff;
+            border: 1px solid rgba(255,255,255,0.03);
+            text-decoration: none;
+        }
+
+        .stats { font-weight:600; color:#dbeefd; }
+        .small-muted { color: var(--muted); }
+
+        /* action buttons styling */
+        .action-small { padding: .28rem .5rem; font-size:0.85rem; border-radius:6px; }
+        .action-edit { background: linear-gradient(90deg, rgba(0,240,255,0.08), rgba(76,240,255,0.06)); color: #00121a; border: 1px solid rgba(0,240,255,0.12); }
+        .action-delete { background: linear-gradient(90deg, rgba(255,76,242,0.06), rgba(255,76,242,0.04)); color: #21000a; border: 1px solid rgba(255,76,242,0.10); }
+
+        @media (max-width: 576px) {
+            .hero { text-align:center; }
+        }
+
+        /* subtle neon accents */
+        .accent-glow {
+            box-shadow: 0 6px 40px rgba(76,240,255,0.04), 0 0 18px rgba(255,76,242,0.02) inset;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="hero accent-glow">
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+                <div>
+                    <h1 class="mb-1" style="font-weight:700;">Form Input Mahasiswa</h1>
+                    <div class="small-muted">Tambah data mahasiswa dengan cepat.</div>
+                </div>
+                <div class="mt-3 mt-sm-0 text-end" style="color:#cfeffd;">
+                    <div class="small">Project</div>
+                    <div style="font-weight:700">FrameworkDjango</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ganti blok pesan lama dengan blok messages berikut -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} shadow-sm" role="alert" style="background:linear-gradient(90deg, rgba(0,240,255,0.06), rgba(255,76,242,0.06)); border:1px solid rgba(255,255,255,0.03); color:#eaffff;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="card card-custom p-3">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3" style="color:#ffffff;">Tambah Mahasiswa</h5>
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <div class="d-grid mt-3">
+                                <button type="submit" class="btn btn-primary btn-lg">Kirim</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h2 class="mb-0" style="color:#ffffff;">Daftar Mahasiswa</h2>
+                    <div class="text-end">
+                        <div class="stats">Total: <span class="badge" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04); color:#eaffff;">{{ semua_mahasiswa|length }}</span></div>
+                        <div class="small-muted">Tersaji secara real-time</div>
+                    </div>
+                </div>
+
+                <div class="card card-custom p-0 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-borderless align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">No</th>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">NPM</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Alamat</th>        <!-- baru -->
+                                    <th scope="col">No HP</th>         <!-- baru -->
+                                    <th scope="col" style="width:150px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for mhs in semua_mahasiswa %}
+                                <tr>
+                                    <td style="width:60px;color:#eaf6ff;">{{ forloop.counter }}</td>
+                                    <td style="color:#eaf6ff;">{{ mhs.nama }}</td>
+                                    <td class="text-neon-cyan" style="color:var(--neon-cyan);">{{ mhs.npm }}</td>
+                                    <td>
+                                        <a href="mailto:{{ mhs.email }}" class="badge-email">{{ mhs.email }}</a>
+                                    </td>
+                                    <td style="color:var(--muted);">{{ mhs.alamat }}</td>   <!-- tampilkan alamat -->
+                                    <td style="color:#eaffff; font-weight:600;">{{ mhs.no_hp }}</td> <!-- tampilkan no hp -->
+                                    <td>
+                                        <a href="{% url 'mahasiswa:edit' mhs.id %}" class="action-small action-edit me-1" title="Edit">Edit</a>
+
+                                        <form method="post" action="{% url 'mahasiswa:delete' mhs.id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="action-small action-delete" onclick="return confirm('Yakin hapus data {{ mhs.nama }}?');">Hapus</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">Belum ada data mahasiswa.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="text-center small-muted mt-4">Tips: klik badge email untuk mengirim pesan — tampilan gelap dengan aksen neon.</div>
+    </div>
+
+    <!-- optional: enhance UX with small confirmation fallback -->
+    <script>
+        // nothing heavy here — delete uses inline confirm already
+    </script>
+</body>
+</html>

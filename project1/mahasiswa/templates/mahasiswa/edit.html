@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Edit Mahasiswa - Neon Dark</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body{background:#05060a;color:#e6eefc;font-family:'Poppins',sans-serif;padding:40px;}
+        .card{border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);}
+        label{color:#dceafb;}
+        input, .form-control{background:transparent;color:#eaf6ff;border:1px solid rgba(255,255,255,0.06);}
+        .btn-primary{background:linear-gradient(90deg,#ff4cf2,#00f0ff);border:none;color:#05101a;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card p-4">
+        <h4 class="mb-3">Edit Mahasiswa: {{ mhs.nama }}</h4>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <a href="{% url 'mahasiswa:input_mahasiswa' %}" class="btn btn-outline-light">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
